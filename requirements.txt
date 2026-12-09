@@ -4,4 +4,5 @@ markdown
 django-filter
 drf-spectacular
 django-mongodb-backend
+mongo-migrations
 gunicorn

@@ -1,3 +1,5 @@
+name: g2
+
 services:
   db:
     image: mongo
