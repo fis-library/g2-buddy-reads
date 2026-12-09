@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mongo
+    restart: always
+    environment:
+      MONGO_INITDB_DATABASE: ${DB_NAME}
+      MONGO_INITDB_ROOT_USERNAME: ${DB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "27017:27017"
+    env_file:
+      - .env
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DEBUG: ${DEBUG}
+      DATABASE_NAME: ${DB_NAME}
+      DATABASE_USERNAME: ${DB_ROOT_USERNAME}
+      DATABASE_PASSWORD: ${DB_ROOT_PASSWORD}
+    env_file:
+      - .env
