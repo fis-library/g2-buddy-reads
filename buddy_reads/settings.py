@@ -83,7 +83,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django_mongodb_backend",
         "HOST": os.environ["MONGODB_URI"],
-        "NAME": os.environ["MONGODB_NAME"],
+        "NAME": os.environ["MONGODB_DB_NAME"],
     }
 }
 
