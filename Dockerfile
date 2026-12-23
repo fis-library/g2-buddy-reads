@@ -1,13 +1,25 @@
-FROM python:3.14-slim
+FROM python:3.12-slim
 
-RUN mkdir /app
+ARG MICRO=buddy-reads
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MICRO=${MICRO}
+
 WORKDIR /app
+# Usuario no root
+RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin app
 
-COPY . /app/
-COPY .env /app/
+COPY requirements.txt .
+RUN pip install -r requirements.txt
 
-RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN chmod +x docker-entrypoint.sh
 
+USER app
 EXPOSE 8000
 
-ENTRYPOINT ["python", "/app/docker-entrypoint.py"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+  CMD python -c "import sys,urllib.request; urllib.request.urlopen(sys.argv[1], timeout=2)" \
+      "http://127.0.0.1:8000/api/v1/${MICRO}/health" || exit 1
+
+ENTRYPOINT ["./docker-entrypoint.sh"]
