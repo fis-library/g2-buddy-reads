@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ci:
+    uses: fis-library/ci/.github/workflows/django-service.yml@main
+    with:
+      push-image: ${{ github.event_name == 'push' }}
+      # Sin tests todavía: pytest sin tests falla. Cuando haya, poner: python -m pytest
+      in-process-command: ""
+      health-url: http://localhost:8000/api/v1/buddy-reads/health
