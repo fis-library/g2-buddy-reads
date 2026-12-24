@@ -15,6 +15,7 @@ jobs:
     uses: fis-library/ci/.github/workflows/django-service.yml@main
     with:
       push-image: ${{ github.event_name == 'push' }}
+      lint-command: ruff check .
       in-process-command: python -m pytest --ignore=tests/out_of_process
       out-of-process-command: python -m pytest tests/out_of_process
       health-url: http://localhost:8000/api/v1/buddy-reads/health

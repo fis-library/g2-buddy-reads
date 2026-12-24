@@ -1,0 +1,2 @@
+# Las migraciones las genera Django: no se revisan.
+extend-exclude = ["mongo_migrations", "**/migrations"]
