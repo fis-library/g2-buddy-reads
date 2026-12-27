@@ -18,8 +18,25 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularJSONAPIView, SpectacularSwaggerView
+from rest_framework.routers import DefaultRouter
 
 from buddy_reads.health import health, ready
+from reads.controllers.buddy_read_controller import BuddyReadController
+from reads.controllers.buddy_controller import BuddyController
+from reads.controllers.comment_controller import CommentController
+from reads.controllers.reaction_controller import ReactionController
+
+buddy_read_router = DefaultRouter()
+buddy_read_router.register(r"", BuddyReadController, basename = "buddy-read")
+
+buddy_router = DefaultRouter()
+buddy_router.register(r"buddies", BuddyController, basename = "buddy")
+
+comment_router = DefaultRouter()
+comment_router.register(r"comments", CommentController, basename = "comment")
+
+reaction_router = DefaultRouter()
+reaction_router.register(r"reactions", ReactionController, basename = "reaction")
 
 # Todo lo que está aquí está bajo /api/v1/buddy-reads/
 api_v1 = [
@@ -27,6 +44,10 @@ api_v1 = [
     path("ready", ready, name="ready"),
     path("openapi.json", SpectacularJSONAPIView.as_view(), name="schema"),
     path("docs", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    path("", include(buddy_read_router.urls)),
+    path("<int:buddy_read_pk>/", include(buddy_router.urls)),
+    path("<int:buddy_read_pk>/checkpoints/<int:checkpoint_pk>", include(comment_router.urls)),
+    path("<int:buddy_read_pk>/checkpoints/<int:checkpoint_pk>/comments/<int:comment_pk>", include(reaction_router.urls))
 ]
 
 urlpatterns = [
