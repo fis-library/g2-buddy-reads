@@ -1,4 +1,4 @@
-class BuddyService:
+class ParticipantService:
     @staticmethod
     def update_progress():
         pass
