@@ -87,6 +87,8 @@ DATABASES = {
         "ENGINE": "django_mongodb_backend",
         "HOST": os.environ.get("MONGODB_URI"),
         "NAME": os.environ.get("MONGODB_DB_NAME"),
+        "USER": os.environ.get("MONGO_INITDB_ROOT_USERNAME"),
+        "PASSWORD": os.environ.get("MONGO_INITDB_ROOT_PASSWORD")
     }
 }
 
@@ -154,6 +156,7 @@ REST_FRAMEWORK = {
         "djangorestframework_camel_case.parser.CamelCaseFormParser",
         "djangorestframework_camel_case.parser.CamelCaseMultiPartParser",
     ],
+    "EXCEPTION_HANDLER": "reads.exceptions.buddy_reads_exception_handler"
 }
 
 SWAGGER_UI_DIST = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0"

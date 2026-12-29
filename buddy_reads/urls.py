@@ -22,7 +22,7 @@ from rest_framework.routers import DefaultRouter
 
 from buddy_reads.health import health, ready
 from reads.controllers.buddy_read_controller import BuddyReadController
-from reads.controllers.buddy_controller import BuddyController
+from reads.controllers.participant_controller import ParticipantController
 from reads.controllers.comment_controller import CommentController
 from reads.controllers.reaction_controller import ReactionController
 
@@ -30,7 +30,7 @@ buddy_read_router = DefaultRouter()
 buddy_read_router.register(r"", BuddyReadController, basename = "buddy-read")
 
 buddy_router = DefaultRouter()
-buddy_router.register(r"buddies", BuddyController, basename = "buddy")
+buddy_router.register(r"participants", ParticipantController, basename = "participant")
 
 comment_router = DefaultRouter()
 comment_router.register(r"comments", CommentController, basename = "comment")
