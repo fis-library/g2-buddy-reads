@@ -86,9 +86,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django_mongodb_backend",
         "HOST": os.environ.get("MONGODB_URI"),
-        "NAME": os.environ.get("MONGODB_DB_NAME"),
-        "USER": os.environ.get("MONGO_INITDB_ROOT_USERNAME"),
-        "PASSWORD": os.environ.get("MONGO_INITDB_ROOT_PASSWORD")
+        "NAME": os.environ.get("MONGODB_DB_NAME")
     }
 }
 
