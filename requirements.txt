@@ -6,3 +6,5 @@ drf-spectacular==0.30.0
 django-mongodb-backend==6.1.0
 gunicorn==27.0.1
 djangorestframework-camel-case==1.4.2
+PyJWT==2.15.1
+cryptography==51.0.1

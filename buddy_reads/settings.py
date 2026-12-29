@@ -12,10 +12,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Para desarollo local
+load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -32,6 +35,10 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# Auth
+JWT_PUBLIC_KEY = os.environ.get("JWT_PUBLIC_KEY", "").replace("\\n", "\n").strip()
+JWT_JWKS_URL = os.environ.get("JWT_JWKS_URL", "")
+ALLOW_DUMMY_TOKEN = os.environ.get("ENV", "local") in ("local", "ci")
 
 # Application definition
 
@@ -153,6 +160,9 @@ REST_FRAMEWORK = {
         "djangorestframework_camel_case.parser.CamelCaseJSONParser",
         "djangorestframework_camel_case.parser.CamelCaseFormParser",
         "djangorestframework_camel_case.parser.CamelCaseMultiPartParser",
+    ],
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "buddy_reads.auth.BearerAuthentication"
     ],
     "EXCEPTION_HANDLER": "reads.exceptions.buddy_reads_exception_handler"
 }
