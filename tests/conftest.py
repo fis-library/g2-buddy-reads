@@ -1,7 +1,7 @@
 import pytest
-
-from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives.asymmetric import rsa
+
 
 @pytest.fixture(autouse = True)
 def jwt_private_key(settings):

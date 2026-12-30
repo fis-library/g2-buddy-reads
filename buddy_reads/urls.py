@@ -22,8 +22,8 @@ from rest_framework.routers import DefaultRouter
 
 from buddy_reads.health import health, ready
 from reads.controllers.buddy_read_controller import BuddyReadController
-from reads.controllers.participant_controller import ParticipantController
 from reads.controllers.comment_controller import CommentController
+from reads.controllers.participant_controller import ParticipantController
 from reads.controllers.reaction_controller import ReactionController
 
 buddy_read_router = DefaultRouter()
