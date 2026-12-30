@@ -1,11 +1,11 @@
-import json
 import os
-import urllib.request
+
+import requests
 
 BASE_URL = os.environ.get("BASE_URL", "http://localhost:8000")
 
-
-def test_health_returns_ok():
-    with urllib.request.urlopen(f"{BASE_URL}/api/v1/buddy-reads/health", timeout=5) as response:
-        assert response.status == 200
-        assert json.load(response) == {"status": "ok"}
+class TestHealth:
+    def test_health_returns_ok(self):
+        response = requests.get(f"{BASE_URL}/api/v1/buddy-reads/health", timeout = 5)
+        assert response.status_code == 200
+        assert response.json() == {"status": "ok"}
