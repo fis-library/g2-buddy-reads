@@ -25,6 +25,8 @@ services:
       - "8000:8000"
     env_file:
       - .env
+    environment:
+      MONGODB_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@db:27017/?authSource=admin
     depends_on:
       db:
         condition: service_healthy
