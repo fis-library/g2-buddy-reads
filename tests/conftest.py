@@ -1,5 +1,6 @@
 import pytest
 from cryptography.hazmat.backends import default_backend
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 
@@ -10,5 +11,8 @@ def jwt_private_key(settings):
         key_size = 2048,
         backend = default_backend()
     )
-    settings.JWT_PUBLIC_KEY = str(private_key.public_key())
+    settings.JWT_PUBLIC_KEY = private_key.public_key().public_bytes(
+        serialization.Encoding.PEM,
+        serialization.PublicFormat.SubjectPublicKeyInfo,
+    ).decode()
     return private_key
