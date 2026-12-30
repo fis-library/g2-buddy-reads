@@ -42,6 +42,12 @@ JWT_JWKS_URL = os.environ.get("JWT_JWKS_URL", "")
 # Los tokens "dummy-<id>" solo valen si se pide explícitamente con ENV=local o ENV=ci.
 ALLOW_DUMMY_TOKEN = os.environ.get("ENV", "prod") in ("local", "ci")
 
+# SPACE
+SPACE_URL = os.environ.get("SPACE_URL", "").rstrip("/")
+SPACE_API_KEY = os.environ.get("SPACE_API_KEY", "")
+SPACE_SERVICE = os.environ.get("SPACE_SERVICE", "")
+
+
 # Application definition
 
 INSTALLED_APPS = [
