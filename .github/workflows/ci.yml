@@ -11,7 +11,51 @@ permissions:
   packages: write
 
 jobs:
+  image-smoke:
+    name: Arrancar la imagen
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen
+        run: docker build -t buddy-reads:ci .
+
+      - name: Arrancar el contenedor
+        run: |
+          docker run -d --name buddy-reads --network host \
+            -e DJANGO_SECRET_KEY=solo-ci \
+            -e DJANGO_ALLOWED_HOSTS=localhost \
+            -e MONGODB_URI=mongodb://localhost:27017 \
+            -e MONGODB_DB_NAME=buks_buddy-reads \
+            -e ENV=ci \
+            buddy-reads:ci
+
+      - name: Esperar a /ready
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/v1/buddy-reads/ready; then
+              exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' buddy-reads)" != "true" ]; then
+              echo "El contenedor se ha parado"
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "El micro no está listo después de 60 s"
+          exit 1
+
+      - name: Log del contenedor
+        if: always()
+        run: docker logs buddy-reads || true
+
   ci:
+    needs: image-smoke
     uses: fis-library/ci/.github/workflows/django-service.yml@main
     with:
       push-image: ${{ github.event_name == 'push' }}
