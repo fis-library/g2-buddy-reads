@@ -39,7 +39,8 @@ ALLOWED_HOSTS = [
 # Auth
 JWT_PUBLIC_KEY = os.environ.get("JWT_PUBLIC_KEY", "").replace("\\n", "\n").strip()
 JWT_JWKS_URL = os.environ.get("JWT_JWKS_URL", "")
-ALLOW_DUMMY_TOKEN = os.environ.get("ENV", "local") in ("local", "ci")
+# Los tokens "dummy-<id>" solo valen si se pide explícitamente con ENV=local o ENV=ci.
+ALLOW_DUMMY_TOKEN = os.environ.get("ENV", "prod") in ("local", "ci")
 
 # Application definition
 
