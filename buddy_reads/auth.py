@@ -3,6 +3,7 @@ from functools import lru_cache
 
 import jwt
 from django.conf import settings
+from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from rest_framework import authentication, exceptions
 
 
@@ -45,3 +46,13 @@ class BearerAuthentication(authentication.BaseAuthentication):
 
     def authenticate_header(self, request):
         return "Bearer"  # Sin esto, DRF responde 403 en vez de 401.
+
+
+class BearerAuthenticationScheme(OpenApiAuthenticationExtension):
+    """Explica a drf-spectacular cómo documentar BearerAuthentication en OpenAPI."""
+
+    target_class = "buddy_reads.auth.BearerAuthentication"
+    name = "BearerAuth"
+
+    def get_security_definition(self, auto_schema):
+        return {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}

@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.viewsets import ViewSet
@@ -5,6 +6,8 @@ from rest_framework.viewsets import ViewSet
 from reads.exceptions import EndpointNotImplementedException
 
 
+# Sin implementar: quitar el exclude al hacer el endpoint y documentarlo.
+@extend_schema(exclude=True)
 class ReactionController(ViewSet):
     permission_classes = [AllowAny]
 
